@@ -13,6 +13,23 @@
             <li><a href="/organizations">Organizations</a></li>
             <li><a href="/projects">Projects</a></li>
             <li><a href="/categories">Categories</a></li>
+            <% if(!isLoggedIn){ %>
+                <li><a href="/register">Register</a></li>
+                <li><a href="/login">Login</a></li>
+            <% } 
+             else { %>
+                <li><a href="/logout">Logout</a></li>
+            <% } %>
+            
+            <% if (user && user.role_name === 'admin') { %>
+                <a href="/new-organization">Add New Organization</a>
+                <a href="/organization/1">Edit Organization</a>
+                <a href="/projects">Add New Project</a>
+                <a href="/project/1">Edit Project</a>
+                <a href="/project/1">Edit Project Categories</a>
+                <a href="/category/1">Add New Category</a>
+                <a href="/category/1">Edit Category</a>
+            <% } %>
         </ul>
     </nav>
 

@@ -7,9 +7,14 @@
         <h2>Organization: <a href="/organization/<%= project.org_id %>">
                 <%= project.org_name %>
             </a></h2>
-        <p>Category: <a href="/category/<%= project.category_id %>">
-                <%= project.category_name %>
-            </a></p>
+        <p>Category: 
+            <ul>
+                <% Object.keys(project.selectedCategories).forEach(key => { %>
+                    <% console.log(key) %>
+                    <li><a href="/category/<%= parseInt(key) %>"><%= project.selectedCategories[key] %></a></li>
+               <% }) %>
+            </ul>
+    </p>
         <p>
             <%= project.description %>
         </p>

@@ -155,18 +155,31 @@ SELECT *
 FROM project_categories;
 
 
--- SELECT p.project_id, title
---         FROM categories c
---             JOIN project_categories pc
---             ON c.category_id = pc.category_id
---             JOIN projects p
---             ON p.project_id = pc.project_id;
+CREATE TABLE roles(
+	role_id SERIAL PRIMARY KEY,
+	role_name VARCHAR(50) UNIQUE NOT NULL,
+	role_description TEXT NOT NULL
+);
 
 
--- SELECT * FROM projects;
--- SELECT * FROM categories;
+INSERT INTO roles(role_name, role_description)
+VALUES
+	('user', 'standard user with basic access'),
+	('admin', 'administrator with full system access');
 
--- SELECT * FROM project_categories
+
+CREATE TABLE users (
+	user_id SERIAL PRIMARY KEY,
+	user_name VARCHAR(100) NOT NULL,
+	email VARCHAR(100) UNIQUE NOT NULL,
+	password_hash VARCHAR(225) NOT NULL,
+	role_id INT,
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+	FOREIGN KEY (role_id)
+		REFERENCES roles(role_id)
+	
+);
 
 
 

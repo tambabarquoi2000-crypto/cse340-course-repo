@@ -62,10 +62,12 @@ const showProjectDeatailsPage = async (req, res) => {
     }
 
     const result = await getProjectDetails(projectID);
-    console.log(result);
-    const project = result[0];
 
-    if (!result.length > 0) {
+    console.log('Result: ', result);
+
+    const project = combineProjectWithCategories(result);
+
+    if (result.length === 0) {
         return res.status(400).send('There is no complete project for this route.');
     }
 
@@ -113,7 +115,7 @@ const showProjectEditForm = async (req, res) => {
     const projectId = req.params.id;
     const projectDetailsResult = await getProjectDetails(projectId);
     const projectDetails = projectDetailsResult[0];
-    console.log('Project Details:', projectDetails);
+    // console.log('Project Details:', projectDetails);
 
     const organizations = await getAllOrganizations();
 
@@ -131,6 +133,28 @@ const processEditProject = async (req, res) => {
 
     req.flash('success', 'Project updateed successfully');
     res.redirect(`/project/${projectId}`);
+}
+
+
+const combineProjectWithCategories = (result) =>{
+
+    const {category_id, category_name, ...firstResult} = result[0];
+
+        let numOfProjects = 1;
+    
+      return result.reduce((acc, pro) =>{
+
+        console.log(numOfProjects, pro);
+    
+        if(!acc.selectedCategories[pro.category_id]){
+            acc.selectedCategories[pro.category_id] = pro.category_name
+        }
+         
+        numOfProjects++;
+        return acc;
+
+        }, { ...firstResult, selectedCategories: {}})
+        
 }
 
 

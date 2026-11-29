@@ -59,7 +59,7 @@ const assignCategoryToProject = async (projectId, categoryId) => {
     `;
 
     const params = [projectId, categoryId];
-    db.query(query, params);
+    await db.query(query, params);
 
 }
 
@@ -75,6 +75,7 @@ const updateCategoryAssignments = async(projectId, categoryIds) => {
     for (const categoryId of categoryIds) {
         await assignCategoryToProject(projectId, categoryId);
     }
+
 }
 
 const createNewCategory = async (category_name) => {

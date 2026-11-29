@@ -8,6 +8,8 @@ const categoryValidation = [
         .trim()
         .notEmpty()
         .withMessage('Category Name can not be empty.')
+        .isLength({min: 3, max: 150})
+        .withMessage('Project location should be between 3 to 150 characters')
 ]
 
 const showCategoriesPage = async (req, res) => 
@@ -26,11 +28,11 @@ const showCategoryDetailsPage = async (req, res) => {
 
 
     if(!isValidId.test(category_id)){
-        res.status(400).send('The category id is not valid.')
+        return res.status(400).send('The category id is not valid.')
     }
 
     const category = await getCategoryById(category_id);
-    console.log('Category', category);
+    // console.log('Category', category);
     const title = category[0].category_name;
     
     const projects = await getProjectsByCategoryId(category_id);
@@ -113,6 +115,15 @@ const processNewCategoryForm = async (req, res) => {
 
 const showEditCategoryForm = async (req, res) => {
 
+    const isValidId = /^\d+$/;
+
+    const category_id = req.params.categoryId;
+
+
+    if(!isValidId.test(category_id)){
+        return res.status(400).send('The category id is not valid.')
+    }
+
     const title = 'Edit Category';
 
     const categoryId = req.params.category_id;
@@ -134,7 +145,7 @@ const processEditCategoryForm = async (req, res) => {
     
     const validationErrors = validationResult(req);
 
-    if(!validationErrors.isEmpty()> 0){
+    if(!validationErrors.isEmpty()){
         validationErrors.array().forEach(error => {
             req.flash('error', error.msg)
         })

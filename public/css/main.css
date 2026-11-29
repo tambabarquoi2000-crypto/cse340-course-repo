@@ -260,6 +260,11 @@ form {
     outline-offset: 2px;
 }
 
+.assign-category {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+}
+
 form button[type="submit"] {
     display: inline-block;
     padding: 13px 26px;
