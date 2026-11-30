@@ -62,7 +62,7 @@ const processUserRegistrationForm = async (req, res) => {
 
             console.log('Password Hash: ', passwordHash);
 
-            const userID = createNewUser(userName, email, passwordHash, 'user');
+            const userID = await createNewUser(userName, email, passwordHash, 'user');
             
             res.redirect('/')
 
