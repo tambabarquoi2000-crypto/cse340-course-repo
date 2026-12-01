@@ -117,8 +117,9 @@ const showEditCategoryForm = async (req, res) => {
 
     const isValidId = /^\d+$/;
 
-    const category_id = req.params.categoryId;
+    const category_id = req.params.category_id;
 
+    console.log('Category Type', typeof(category_id));
 
     if(!isValidId.test(category_id)){
         return res.status(400).send('The category id is not valid.')
@@ -150,7 +151,7 @@ const processEditCategoryForm = async (req, res) => {
             req.flash('error', error.msg)
         })
         
-        return res.redirect(`edit-category/${categoryId}`)
+        return res.redirect(`/edit-category/${categoryId}`)
     }
 
     await updateCategory(categoryId, categoryName);

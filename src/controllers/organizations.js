@@ -105,7 +105,7 @@ const processEditOrganization = async (req, res) => {
     const results = validationResult(req);
 
     if(!results.isEmpty()){
-        results.array.forEach(result =>
+        results.array().forEach(result =>
         {
             req.flash('error', result.msg);
 

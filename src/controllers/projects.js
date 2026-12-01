@@ -127,6 +127,16 @@ const showProjectEditForm = async (req, res) => {
 const processEditProject = async (req, res) => {
 
     const projectId = req.params.id;
+    const validationStatus = validationResult(req);
+
+    if(!validationStatus.isEmpty()){
+        validationStatus.array().forEach(error => {
+            req.flash('error', error.msg)
+        })
+
+        return res.redirect(`/edit-project/${projectId}`)
+    }
+
     const { title, description, location, date, orgId } = req.body;
 
     await updateProject(title, description, location, date, orgId, projectId);
